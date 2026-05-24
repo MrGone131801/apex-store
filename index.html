@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>APEX - Niềm Đam Mê Không Giới Hạn</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#ffb693",
+                      "surface-dim": "#dadada",
+                      "tertiary-fixed": "#ffdbcc",
+                      "outline-variant": "#cfc4c5",
+                      "primary": "#000000",
+                      "tertiary": "#000000",
+                      "on-primary-container": "#848484",
+                      "error": "#ba1a1a",
+                      "outline": "#7e7576",
+                      "primary-fixed": "#e2e2e2",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#1b1b1b",
+                      "on-secondary-fixed-variant": "#454747",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#5f6161",
+                      "on-primary": "#ffffff",
+                      "secondary": "#5d5f5f",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "inverse-on-surface": "#f1f1f1",
+                      "surface-container-highest": "#e2e2e2",
+                      "surface-tint": "#5e5e5e",
+                      "tertiary-container": "#351000",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "inverse-surface": "#2f3131",
+                      "secondary-container": "#dcdddd",
+                      "on-primary-fixed": "#1b1b1b",
+                      "on-surface": "#1a1c1c",
+                      "inverse-primary": "#c6c6c6",
+                      "on-primary-fixed-variant": "#474747",
+                      "secondary-fixed": "#e2e2e2",
+                      "surface-variant": "#e2e2e2",
+                      "on-tertiary-fixed-variant": "#7a3000",
+                      "surface": "#f9f9f9",
+                      "on-tertiary-fixed": "#351000",
+                      "background": "#f9f9f9",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#4c4546",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#f4f3f3",
+                      "on-background": "#1a1c1c",
+                      "surface-container-high": "#e8e8e8",
+                      "on-tertiary-container": "#dd5c00",
+                      "surface-container": "#eeeeee",
+                      "surface-bright": "#f9f9f9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "edge-margin-mobile": "20px",
+                      "edge-margin-desktop": "48px",
+                      "stack-sm": "12px",
+                      "stack-lg": "48px",
+                      "stack-md": "24px",
+                      "stack-xl": "80px",
+                      "container-max": "1440px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Archivo Narrow"],
+                      "headline-lg-mobile": ["Anton"],
+                      "headline-md": ["Anton"],
+                      "display-xl-mobile": ["Anton"],
+                      "body-lg": ["Archivo Narrow"],
+                      "display-xl": ["Anton"],
+                      "body-md": ["Archivo Narrow"],
+                      "headline-lg": ["Anton"],
+                      "label-bold": ["Archivo Narrow"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "32px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-xl-mobile": ["56px", {"lineHeight": "52px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-xl": ["96px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["48px", {"lineHeight": "48px", "fontWeight": "400"}],
+                      "label-bold": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .hide-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased overflow-x-hidden selection:bg-tertiary-fixed-dim selection:text-primary">
+
+<header class="bg-surface dark:bg-surface border-b-2 border-primary dark:border-outline-variant w-full docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-edge-margin-mobile md:px-edge-margin-desktop h-20 max-w-container-max mx-auto">
+<a class="font-headline-lg text-headline-lg font-black uppercase tracking-tighter text-primary dark:text-on-primary" href="index.html">
+                APEX
+            </a>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-secondary dark:text-on-secondary-container hover:text-tertiary-container dark:hover:text-tertiary-fixed-dim transition-colors duration-200 font-label-bold text-label-bold" href="#">Men</a>
+<a class="text-secondary dark:text-on-secondary-container hover:text-tertiary-container dark:hover:text-tertiary-fixed-dim transition-colors duration-200 font-label-bold text-label-bold" href="#">Women</a>
+<a class="text-secondary dark:text-on-secondary-container hover:text-tertiary-container dark:hover:text-tertiary-fixed-dim transition-colors duration-200 font-label-bold text-label-bold" href="#">Kids</a>
+<a class="text-secondary dark:text-on-secondary-container hover:text-tertiary-container dark:hover:text-tertiary-fixed-dim transition-colors duration-200 font-label-bold text-label-bold" href="lab.html">Lab Thực Hành</a>
+<a class="text-primary dark:text-on-primary border-b-3 border-primary pb-1 font-label-bold text-label-bold opacity-80 scale-95 transition-all" href="#">Collections</a>
+<a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="faq.html">Hỏi Đáp AIEO</a>
+</nav>
+<div class="flex items-center gap-stack-sm">
+<a href="cart.html" class="text-primary hover:text-tertiary-container transition-colors p-2 relative">
+    <span class="material-symbols-outlined">shopping_cart</span>
+    <span id="global-cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold hidden">0</span>
+</a>
+</div>
+</div>
+</header>
+
+<main>
+<section class="relative w-full h-[819px] min-h-[600px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0 bg-primary">
+<img alt="Runner at sunset" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmLSXBwM5nFpWszo6QIafiYW1OoD5D1v5d0gob1DNn-sOWJJYuCeCRiP7q-yoqT90cupaKc7tveIeKybMxdQ6H60jLVaSkfoPOAVXadqg-wG0eoJ1c8-CR_zgz4ouhzr9LGAn8rSxDOm4KzC6YcMb2KpADdQ-B7YHmqisrNYk5odgxZv3fkMnQqzxI59P8oODRYQyP4ezMPhqFpdmBIEEBBf3bGmSCWEIFNjGkRaD3uVrZ5rqfFhvA10yyIf7ZLtfGudYNSDe98-g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-edge-margin-mobile md:px-edge-margin-desktop max-w-container-max mx-auto flex flex-col items-center gap-stack-md mt-20">
+<h1 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-display-xl text-on-primary uppercase tracking-tighter drop-shadow-2xl">
+                    NIỀM ĐAM MÊ KHÔNG GIỚI HẠN
+                </h1>
+<p class="font-body-lg text-body-lg text-surface-dim max-w-2xl mx-auto">
+                    Khám phá bộ sưu tập mới nhất từ APEX.
+                </p>
+<a class="inline-flex items-center justify-center bg-primary text-on-primary font-label-bold text-label-bold uppercase border-2 border-primary py-4 px-8 hover:bg-surface hover:text-primary transition-all duration-300 mt-stack-sm" href="#product-spotlight">
+                    Mua Ngay
+                </a>
+</div>
+</section>
+
+<section class="py-stack-xl px-edge-margin-mobile md:px-edge-margin-desktop max-w-container-max mx-auto bg-surface-container-lowest">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary uppercase mb-stack-lg border-b-2 border-primary pb-stack-sm inline-block">Danh Mục Nổi Bật</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<a class="group block relative overflow-hidden bg-primary-fixed aspect-[4/5]" href="#">
+<img alt="Giày Chạy Bộ" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGR__GP5cEXs1D9H_WLwDlm3ZtQ43nDq68D5d7H6GmEVKlBgacG-QSbJmgSMZEiFsV_Dq6mWTqXqxSpekbNEXS9yYA124wl9yZ3jzzkCakd-jfP2giMh9eFKvIF4fX6dHHJuRT7E0oBVEi4hw96Ck6o4U-dEbVDRnprQ6wRU_fC8TZ7zG_GFxrWza5b7vZD1_0fMmoIlAzJHA7Z2b9Bi5cFbKqhjVFO51bMgaZlrFlQBb_ro_caFFRGB2t0GiNHD9wKMJ0wHtuXSU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-stack-md flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-primary uppercase tracking-tight">Giày Chạy Bộ</h3>
+<span class="material-symbols-outlined text-on-primary text-3xl group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</a>
+<a class="group block relative overflow-hidden bg-primary-fixed aspect-[4/5]" href="#">
+<img alt="Trang Phục Tập Luyện" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmcYJzXT7HVbcTADqrd4Wc8Vui8t3otVYYxZm_UPlWmZmRBYAWm65S7UsoNgPRaxuGntfq3XzqtyxJCx5QbGuACION0_5X8frMbFmNnO8oUOlNjmh9_Tc0nHJp-ULU1kYaVGDT2Imt0-pum1pdxbZmhPX2piuXK_5C1sk4XtpYUh6NWemAwTtBTiI1zGYvzrwUYxZyBNpCDsBNzpEfQg_m3Wupq_jBe3ed74NR7CYlFF-Wz_Z1la7KoXYWzsBOOXp0HC2QqxvRAXI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-stack-md flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-primary uppercase tracking-tight">Trang Phục Tập Luyện</h3>
+<span class="material-symbols-outlined text-on-primary text-3xl group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</a>
+<a class="group block relative overflow-hidden bg-primary-fixed aspect-[4/5]" href="#">
+<img alt="Phụ Kiện Thể Thao" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnvWPQWnUT7dWCA_tYOBXtPA6s7Pw2vBkSr5Wth9He_Rl8tztUaiiMUNYxTy78kr-OUIlI835pJQDexy2JhA7gX0DUOIZVqqCwRDldwI5ShAskmvDQvSjhA7iPyeFATLknhZ_r7mua46tZyikS3KKa8aScmk8TP6PlvTU4Ch7TZmxGHd1V7sqtn84zNeBNhPVrbBtfwh5oLwI_R9MJht8KZSM6FhtJaDQHXBqpeyBU4KE9FWFUcqxe73wmS0aJRpx7MfCHe7oMScY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-stack-md flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-primary uppercase tracking-tight">Phụ Kiện Thể Thao</h3>
+<span class="material-symbols-outlined text-on-primary text-3xl group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+
+<section class="py-stack-xl px-edge-margin-mobile md:px-edge-margin-desktop bg-surface-container-lowest border-y-2 border-primary text-center flex items-center justify-center min-h-[512px]">
+<div class="max-w-4xl mx-auto">
+<h2 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-display-xl text-primary uppercase tracking-tighter">
+                    CHỈ CẦN HÀNH ĐỘNG.
+                </h2>
+</div>
+</section>
+
+<section id="product-spotlight" class="py-stack-xl px-edge-margin-mobile md:px-edge-margin-desktop max-w-container-max mx-auto bg-surface relative group/slider">
+<div class="flex justify-between items-end mb-stack-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary uppercase border-b-2 border-primary pb-stack-sm inline-block">Sản Phẩm Mới Nhất</h2>
+<a class="hidden md:inline-flex items-center gap-2 font-label-bold text-label-bold text-primary hover:text-tertiary-container transition-colors uppercase border-b-2 border-transparent hover:border-tertiary-container pb-1" href="#">
+                    Xem Tất Cả <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</a>
+</div>
+
+<button onclick="scrollSlider('left')" class="absolute left-6 md:left-14 top-[55%] -translate-y-1/2 z-20 bg-primary text-on-primary w-12 h-12 flex items-center justify-center border-2 border-primary hover:bg-surface hover:text-primary transition-all duration-300 shadow-xl opacity-0 group-hover/slider:opacity-100 hidden md:flex">
+    <span class="material-symbols-outlined" style="font-size: 20px; font-weight: bold;">arrow_back_ios_new</span>
+</button>
+
+<button onclick="scrollSlider('right')" class="absolute right-6 md:right-14 top-[55%] -translate-y-1/2 z-20 bg-primary text-on-primary w-12 h-12 flex items-center justify-center border-2 border-primary hover:bg-surface hover:text-primary transition-all duration-300 shadow-xl opacity-0 group-hover/slider:opacity-100 hidden md:flex">
+    <span class="material-symbols-outlined" style="font-size: 20px; font-weight: bold;">arrow_forward_ios</span>
+</button>
+
+<div id="product-slider" class="flex overflow-x-auto gap-gutter pb-stack-md snap-x snap-mandatory hide-scrollbar scroll-smooth" style="scroll-behavior: smooth;">
+    
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('APEX Phantom Runner') + '&price=' + encodeURIComponent('4.200.000₫') + '&category=' + encodeURIComponent('Giày Chạy Bộ Nam') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuAuqodW-C17I2-FVT2tHfnOyiiQTJsUF6KNC9ODngQ-WhaWMXGKbV0PNHopIMYBwvqgQv1ZiizO4rQY1oqBWQgRiZ_P68PHHcWgYXOVhyCB6pa4zyempjclkSSuSbgtMTcYopcB6Zo0Y6EQZpgRPDfiMGH-3d65kaEJ_zR7onABlumthUofRFWBIqrQor3inyx4y1TCwzCNySf13Y7UaeRsN5W1SM4CopVk4KFcDP7eAbq2-_NHTC8sBdow6S3UJKlUPfi2V0YYL2I'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="APEX Phantom Runner" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuqodW-C17I2-FVT2tHfnOyiiQTJsUF6KNC9ODngQ-WhaWMXGKbV0PNHopIMYBwvqgQv1ZiizO4rQY1oqBWQgRiZ_P68PHHcWgYXOVhyCB6pa4zyempjclkSSuSbgtMTcYopcB6Zo0Y6EQZpgRPDfiMGH-3d65kaEJ_zR7onABlumthUofRFWBIqrQor3inyx4y1TCwzCNySf13Y7UaeRsN5W1SM4CopVk4KFcDP7eAbq2-_NHTC8sBdow6S3UJKlUPfi2V0YYL2I"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">APEX Phantom Runner</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Giày Chạy Bộ Nam</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">4.200.000₫</span>
+        </div>
+    </div>
+
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('AeroKnit Tech Jacket') + '&price=' + encodeURIComponent('2.850.000₫') + '&category=' + encodeURIComponent('Áo Khoác Nam') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuBwGY14z_c87sqt14vOOJarJ_HqixYfhd5U99klB3f2Q5Mm43uIXO3LclbAcq0pqWEtIFitHzb8as7luOHCSAGJcZPIqxqqXzH0P0N_nQgUdcjpsLIBPVjxRwMz5Df8r1xcJjefEnoL4tEOWXTy69ooRTxaRQbQUBBVMet6kWLa2x-BYZc_ofZ6e6RUHm-zJySNzIYaMoWJxgwhKAoEHztQn1Etik2a6tpUK27m0IohVye5JVqL0ts5THd6R3WjzGMExUP8vfMBueE'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="AeroKnit Tech Jacket" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwGY14z_c87sqt14vOOJarJ_HqixYfhd5U99klB3f2Q5Mm43uIXO3LclbAcq0pqWEtIFitHzb8as7luOHCSAGJcZPIqxqqXzH0P0N_nQgUdcjpsLIBPVjxRwMz5Df8r1xcJjefEnoL4tEOWXTy69ooRTxaRQbQUBBVMet6kWLa2x-BYZc_ofZ6e6RUHm-zJySNzIYaMoWJxgwhKAoEHztQn1Etik2a6tpUK27m0IohVye5JVqL0ts5THd6R3WjzGMExUP8vfMBueE"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">AeroKnit Tech Jacket</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Áo Khoác Nam</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">2.850.000₫</span>
+        </div>
+    </div>
+
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('Velocity Elite X') + '&price=' + encodeURIComponent('5.100.000₫') + '&category=' + encodeURIComponent('Giày Chạy Nhanh') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuBeiA5XZqry6nl843J0FnazckhjjUUt5gPIROtVousablscQp6rg0_SgjHIT6LZ3qyRX46Kwx9DZhlXL-AKYO641PicpISNhHIndaOeKcmwyVzYhkfDVFtdY4a21L5rzjCtdxfUgrMlRyI90y1fdKxviANaJdq07lXzUuGCVvYG6WV2U2NvRHr3Vrm0Zi8XeYqRGNV3oUGb76xP3_6ZLS3eTVdh5sVA1e4xs6OM2gN_Y1G0pisWLl6UF1lBOICH-Sgei-hmUyhxy-I'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="Velocity Elite X" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeiA5XZqry6nl843J0FnazckhjjUUt5gPIROtVousablscQp6rg0_SgjHIT6LZ3qyRX46Kwx9DZhlXL-AKYO641PicpISNhHIndaOeKcmwyVzYhkfDVFtdY4a21L5rzjCtdxfUgrMlRyI90y1fdKxviANaJdq07lXzUuGCVvYG6WV2U2NvRHr3Vrm0Zi8XeYqRGNV3oUGb76xP3_6ZLS3eTVdh5sVA1e4xs6OM2gN_Y1G0pisWLl6UF1lBOICH-Sgei-hmUyhxy-I"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">Velocity Elite X</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Giày Chạy Nhanh</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">5.100.000₫</span>
+        </div>
+    </div>
+
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('Titan Duffle Pro') + '&price=' + encodeURIComponent('1.500.000₫') + '&category=' + encodeURIComponent('Túi Thể Thao') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuCpnz8zO2Lea5JnGXbswZoUv6kMcNcQyxxvmGDu1P2EI5cmbFbbTC91yR_PDz0kDrIrn0LyvSUQC_KoRIdlh_N2tgMC3Yqw7nmzpPEFVuW2C47-M1jjw6ZrIiqJzhcBA5fsJ08tcO2vJWkHuPxaf7A9URDcO0pntgmdgbaFpdolU1OqNn66mR_k37bdznIG6XmgyKDfh22OnIMAjwu7QmRgiaC8kj8_4Kk30fECMAR1TnvELXv6Y15ZcmyoOctwmudZsx0uJIB9G2g'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="Titan Duffle Pro" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpnz8zO2Lea5JnGXbswZoUv6kMcNcQyxxvmGDu1P2EI5cmbFbbTC91yR_PDz0kDrIrn0LyvSUQC_KoRIdlh_N2tgMC3Yqw7nmzpPEFVuW2C47-M1jjw6ZrIiqJzhcBA5fsJ08tcO2vJWkHuPxaf7A9URDcO0pntgmdgbaFpdolU1OqNn66mR_k37bdznIG6XmgyKDfh22OnIMAjwu7QmRgiaC8kj8_4Kk30fECMAR1TnvELXv6Y15ZcmyoOctwmudZsx0uJIB9G2g"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">Titan Duffle Pro</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Túi Thể Thao</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">1.500.000₫</span>
+        </div>
+    </div>
+
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('Apex AlphaCap Pro') + '&price=' + encodeURIComponent('450.000₫') + '&category=' + encodeURIComponent('Nón Thể Thao') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuAnvWPQWnUT7dWCA_tYOBXtPA6s7Pw2vBkSr5Wth9He_Rl8tztUaiiMUNYxTy78kr-OUIlI835pJQDexy2JhA7gX0DUOIZVqqCwRDldwI5ShAskmvDQvSjhA7iPyeFATLknhZ_r7mua46tZyikS3KKa8aScmk8TP6PlvTU4Ch7TZmxGHd1V7sqtn84zNeBNhPVrbBtfwh5oLwI_R9MJht8KZSM6FhtJaDQHXBqpeyBU4KE9FWFUcqxe73wmS0aJRpx7MfCHe7oMScY'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="Apex AlphaCap" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnvWPQWnUT7dWCA_tYOBXtPA6s7Pw2vBkSr5Wth9He_Rl8tztUaiiMUNYxTy78kr-OUIlI835pJQDexy2JhA7gX0DUOIZVqqCwRDldwI5ShAskmvDQvSjhA7iPyeFATLknhZ_r7mua46tZyikS3KKa8aScmk8TP6PlvTU4Ch7TZmxGHd1V7sqtn84zNeBNhPVrbBtfwh5oLwI_R9MJht8KZSM6FhtJaDQHXBqpeyBU4KE9FWFUcqxe73wmS0aJRpx7MfCHe7oMScY"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">Apex AlphaCap Pro</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Nón Thể Thao Cao Cấp</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">450.000₫</span>
+        </div>
+    </div>
+
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('Pro Compression Tee') + '&price=' + encodeURIComponent('790.000₫') + '&category=' + encodeURIComponent('Áo Tập Nam') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuAmcYJzXT7HVbcTADqrd4Wc8Vui8t3otVYYxZm_UPlWmZmRBYAWm65S7UsoNgPRaxuGntfq3XzqtyxJCx5QbGuACION0_5X8frMbFmNnO8oUOlNjmh9_Tc0nHJp-ULU1kYaVGDT2Imt0-pum1pdxbZmhPX2piuXK_5C1sk4XtpYUh6NWemAwTtBTiI1zGYvzrwUYxZyBNpCDsBNzpEfQg_m3Wupq_jBe3ed74NR7CYlFF-Wz_Z1la7KoXYWzsBOOXp0HC2QqxvRAXI'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="Pro Compression Tee" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmcYJzXT7HVbcTADqrd4Wc8Vui8t3otVYYxZm_UPlWmZmRBYAWm65S7UsoNgPRaxuGntfq3XzqtyxJCx5QbGuACION0_5X8frMbFmNnO8oUOlNjmh9_Tc0nHJp-ULU1kYaVGDT2Imt0-pum1pdxbZmhPX2piuXK_5C1sk4XtpYUh6NWemAwTtBTiI1zGYvzrwUYxZyBNpCDsBNzpEfQg_m3Wupq_jBe3ed74NR7CYlFF-Wz_Z1la7KoXYWzsBOOXp0HC2QqxvRAXI"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">Pro Compression Tee</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Áo Tập Nén Cơ Nam</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">790.000₫</span>
+        </div>
+    </div>
+
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('Apex Element Bottle') + '&price=' + encodeURIComponent('550.000₫') + '&category=' + encodeURIComponent('Phụ Kiện Tập Luyện') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuAnvWPQWnUT7dWCA_tYOBXtPA6s7Pw2vBkSr5Wth9He_Rl8tztUaiiMUNYxTy78kr-OUIlI835pJQDexy2JhA7gX0DUOIZVqqCwRDldwI5ShAskmvDQvSjhA7iPyeFATLknhZ_r7mua46tZyikS3KKa8aScmk8TP6PlvTU4Ch7TZmxGHd1V7sqtn84zNeBNhPVrbBtfwh5oLwI_R9MJht8KZSM6FhtJaDQHXBqpeyBU4KE9FWFUcqxe73wmS0aJRpx7MfCHe7oMScY'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="Apex Element WaterBottle" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnvWPQWnUT7dWCA_tYOBXtPA6s7Pw2vBkSr5Wth9He_Rl8tztUaiiMUNYxTy78kr-OUIlI835pJQDexy2JhA7gX0DUOIZVqqCwRDldwI5ShAskmvDQvSjhA7iPyeFATLknhZ_r7mua46tZyikS3KKa8aScmk8TP6PlvTU4Ch7TZmxGHd1V7sqtn84zNeBNhPVrbBtfwh5oLwI_R9MJht8KZSM6FhtJaDQHXBqpeyBU4KE9FWFUcqxe73wmS0aJRpx7MfCHe7oMScY"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">Apex Element Bottle</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Bình Nước Giữ Nhiệt</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">550.000₫</span>
+        </div>
+    </div>
+
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('UltraFly Elite Knit') + '&price=' + encodeURIComponent('3.900.000₫') + '&category=' + encodeURIComponent('Giày Chạy Bộ Nữ') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuCGR__GP5cEXs1D9H_WLwDlm3ZtQ43nDq68D5d7H6GmEVKlBgacG-QSbJmgSMZEiFsV_Dq6mWTqXqxSpekbNEXS9yYA124wl9yZ3jzzkCakd-jfP2giMh9eFKvIF4fX6dHHJuRT7E0oBVEi4hw96Ck6o4U-dEbVDRnprQ6wRU_fC8TZ7zG_GFxrWza5b7vZD1_0fMmoIlAzJHA7Z2b9Bi5cFbKqhjVFO51bMgaZlrFlQBb_ro_caFFRGB2t0GiNHD9wKMJ0wHtuXSU'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="Apex UltraFly Knit" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGR__GP5cEXs1D9H_WLwDlm3ZtQ43nDq68D5d7H6GmEVKlBgacG-QSbJmgSMZEiFsV_Dq6mWTqXqxSpekbNEXS9yYA124wl9yZ3jzzkCakd-jfP2giMh9eFKvIF4fX6dHHJuRT7E0oBVEi4hw96Ck6o4U-dEbVDRnprQ6wRU_fC8TZ7zG_GFxrWza5b7vZD1_0fMmoIlAzJHA7Z2b9Bi5cFbKqhjVFO51bMgaZlrFlQBb_ro_caFFRGB2t0GiNHD9wKMJ0wHtuXSU"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">UltraFly Elite Knit</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Giày Chạy Bộ Nữ</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">3.900.000₫</span>
+        </div>
+    </div>
+
+    <div onclick="window.location.href='product-detail.html?name=' + encodeURIComponent('Stealth Training Shorts') + '&price=' + encodeURIComponent('620.000₫') + '&category=' + encodeURIComponent('Quần Short Nam') + '&img=https://lh3.googleusercontent.com/aida-public/AB6AXuAmcYJzXT7HVbcTADqrd4Wc8Vui8t3otVYYxZm_UPlWmZmRBYAWm65S7UsoNgPRaxuGntfq3XzqtyxJCx5QbGuACION0_5X8frMbFmNnO8oUOlNjmh9_Tc0nHJp-ULU1kYaVGDT2Imt0-pum1pdxbZmhPX2piuXK_5C1sk4XtpYUh6NWemAwTtBTiI1zGYvzrwUYxZyBNpCDsBNzpEfQg_m3Wupq_jBe3ed74NR7CYlFF-Wz_Z1la7KoXYWzsBOOXp0HC2QqxvRAXI'" class="w-[280px] md:w-[calc((100%-48px)/3)] snap-start flex-shrink-0 group cursor-pointer">
+        <div class="bg-surface-container-high aspect-square mb-stack-sm overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+            <img alt="Apex Stealth Shorts" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmcYJzXT7HVbcTADqrd4Wc8Vui8t3otVYYxZm_UPlWmZmRBYAWm65S7UsoNgPRaxuGntfq3XzqtyxJCx5QbGuACION0_5X8frMbFmNnO8oUOlNjmh9_Tc0nHJp-ULU1kYaVGDT2Imt0-pum1pdxbZmhPX2piuXK_5C1sk4XtpYUh6NWemAwTtBTiI1zGYvzrwUYxZyBNpCDsBNzpEfQg_m3Wupq_jBe3ed74NR7CYlFF-Wz_Z1la7KoXYWzsBOOXp0HC2QqxvRAXI"/>
+        </div>
+        <div class="flex justify-between items-start gap-4">
+            <div>
+                <h4 class="font-headline-md text-headline-md text-primary uppercase tracking-tight truncate max-w-[200px] md:max-w-none">Stealth Training Shorts</h4>
+                <p class="font-body-md text-body-md text-secondary mt-1">Quần Short Tập Luyện</p>
+            </div>
+            <span class="font-label-bold text-label-bold text-primary bg-primary-fixed px-3 py-1 border border-primary whitespace-nowrap">620.000₫</span>
+        </div>
+    </div>
+
+</div>
+
+<a class="md:hidden flex items-center justify-center gap-2 font-label-bold text-label-bold text-primary border-2 border-primary py-4 px-8 mt-stack-md uppercase w-full" href="#">
+                Xem Tất Cả Sản Phẩm
+            </a>
+</section>
+</main>
+
+<footer class="bg-primary dark:bg-primary-container border-t-2 border-primary w-full bottom-0">
+<div class="w-full py-stack-xl px-edge-margin-mobile md:px-edge-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+<div class="flex flex-col gap-stack-sm md:col-span-1">
+<span class="font-headline-md text-headline-md font-black text-on-primary uppercase tracking-tighter">APEX</span>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-outline-variant mt-auto">
+                    © 2024 APEX PERFORMANCE. ALL RIGHTS RESERVED.
+                </p>
+</div>
+<div class="flex flex-col gap-stack-sm md:col-span-3 md:grid md:grid-cols-3">
+<div class="flex flex-col gap-2">
+<a class="font-label-bold text-label-bold text-on-secondary-fixed-variant dark:text-outline-variant hover:text-white transition-opacity duration-300 hover:underline underline-offset-4" href="#">Support</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="font-label-bold text-label-bold text-on-secondary-fixed-variant dark:text-outline-variant hover:text-white transition-opacity duration-300 hover:underline underline-offset-4" href="#">Orders</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="font-label-bold text-label-bold text-on-secondary-fixed-variant dark:text-outline-variant hover:text-white transition-opacity duration-300 hover:underline underline-offset-4" href="#">Sustainability</a>
+<a class="font-label-bold text-label-bold text-on-secondary-fixed-variant dark:text-outline-variant hover:text-white transition-opacity duration-300 hover:underline underline-offset-4" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+    // Hàm thực hiện cuộn mượt slider sản phẩm
+    function scrollSlider(direction) {
+        const slider = document.getElementById('product-slider');
+        const scrollAmount = slider.clientWidth; 
+        
+        if (direction === 'left') {
+            slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        } else {
+            slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+    }
+
+    // Tự động kiểm tra localStorage để hiển thị số đếm badge trên icon giỏ hàng của thanh điều hướng khi tải trang
+    document.addEventListener("DOMContentLoaded", function () {
+        const cart = JSON.parse(localStorage.getItem('apex_cart')) || [];
+        const globalBadge = document.getElementById('global-cart-count');
+        const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+        
+        if (totalItems > 0) {
+            globalBadge.innerText = totalItems;
+            globalBadge.classList.remove('hidden');
+        } else {
+            globalBadge.classList.add('hidden');
+        }
+    });
+</script>
+</body>
+</html>

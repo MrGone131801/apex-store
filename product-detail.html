@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Chi Tiết Sản Phẩm - APEX</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "primary": "#000000",
+                "secondary": "#5d5f5f",
+                "surface": "#f9f9f9",
+                "surface-container-high": "#e8e8e8",
+                "primary-fixed": "#e2e2e2"
+              },
+              "fontFamily": {
+                "headline-lg": ["Anton"],
+                "headline-md": ["Anton"],
+                "body-md": ["Archivo Narrow"],
+                "label-bold": ["Archivo Narrow"]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-primary font-body-md antialiased selection:bg-black selection:text-white">
+
+    <div id="cart-toast" class="fixed top-24 right-6 bg-primary text-white border-2 border-white px-6 py-4 shadow-2xl z-50 transform translate-x-[150%] transition-transform duration-300 flex items-center gap-3">
+        <span class="material-symbols-outlined text-green-400">check_circle</span>
+        <span class="font-label-bold text-sm uppercase tracking-wider">Đã thêm vào giỏ hàng thành công!</span>
+    </div>
+
+    <header class="bg-surface border-b-2 border-primary w-full sticky top-0 z-50">
+        <div class="flex justify-between items-center w-full px-6 md:px-12 h-20 max-w-[1440px] mx-auto">
+            <a class="font-headline-lg text-4xl font-black uppercase tracking-tighter" href="index.html">APEX</a>
+            <nav class="hidden md:flex gap-6 items-center">
+                <a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="index.html">Men</a>
+                <a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="index.html">Women</a>
+                <a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="index.html">Kids</a>
+                <a class="font-label-bold text-sm uppercase tracking-wider border-b-2 border-black pb-1" href="index.html">Collections</a>
+                <a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="faq.html">Hỏi Đáp AIEO</a>
+            </nav>
+            <div class="flex items-center">
+                <button class="p-2"><span class="material-symbols-outlined">shopping_cart</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1440px] mx-auto px-6 md:px-12 py-12">
+        <a href="index.html" class="inline-flex items-center gap-2 font-label-bold text-sm uppercase text-secondary hover:text-black mb-8 transition-colors">
+            <span class="material-symbols-outlined text-lg">arrow_back</span> Trở về danh sách
+        </a>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <div class="bg-surface-container-high aspect-square border-2 border-primary overflow-hidden">
+                <img id="detail-image" src="" alt="Product Image" class="w-full h-full object-cover mix-blend-multiply">
+            </div>
+
+            <div class="flex flex-col gap-6">
+                <div>
+                    <p id="detail-category" class="text-secondary uppercase tracking-widest font-label-bold text-sm mb-2">DANH MỤC</p>
+                    <h1 id="detail-name" class="font-headline-lg text-4xl md:text-5xl uppercase tracking-tight leading-none mb-4">TÊN SẢN PHẨM</h1>
+                    <span id="detail-price" class="inline-block font-label-bold text-xl bg-primary text-white px-4 py-2 border border-primary">0₫</span>
+                </div>
+
+                <hr class="border-primary opacity-20">
+
+                <div>
+                    <h3 class="font-label-bold text-sm uppercase tracking-wider mb-3">Chọn Kích Cỡ (Size)</h3>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button class="border border-primary py-3 font-label-bold text-sm uppercase hover:bg-black hover:text-white transition-all focus:bg-black focus:text-white">S</button>
+                        <button class="border border-primary py-3 font-label-bold text-sm uppercase hover:bg-black hover:text-white transition-all focus:bg-black focus:text-white">M</button>
+                        <button class="border border-primary py-3 font-label-bold text-sm uppercase hover:bg-black hover:text-white transition-all focus:bg-black focus:text-white">L</button>
+                        <button class="border border-primary py-3 font-label-bold text-sm uppercase hover:bg-black hover:text-white transition-all focus:bg-black focus:text-white">XL</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-label-bold text-sm uppercase tracking-wider mb-2">Đặc điểm nổi bật</h3>
+                    <p class="text-secondary leading-relaxed text-base">
+                        Sản phẩm thuộc dòng cao cấp của dòng sản phẩm APEX Performance. Thiết kế tối giản, chất liệu cải tiến siêu nhẹ giúp tối ưu hóa hiệu suất vận động và đem lại cảm giác thoải mái tối đa trong suốt ngày dài.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-3 mt-4">
+                    <button onclick="showCartToast()" class="w-full bg-primary text-white border-2 border-primary py-4 font-label-bold text-sm uppercase tracking-widest hover:bg-transparent hover:text-primary transition-all duration-300">
+                        Thêm Vào Giỏ Hàng
+                    </button>
+                    <button onclick="openCheckoutModal()" class="w-full bg-transparent text-primary border-2 border-primary py-4 font-label-bold text-sm uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-300">
+                        Mua Ngay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="checkout-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-surface w-full max-w-md p-8 border-2 border-primary shadow-2xl relative transform scale-95 transition-transform duration-300">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-secondary hover:text-black">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+
+            <h2 class="font-headline-md text-2xl uppercase tracking-tight border-b-2 border-primary pb-3 mb-6">Thông Tin Đặt Hàng</h2>
+            
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="flex flex-col gap-4">
+                <div>
+                    <label class="block font-label-bold text-xs uppercase tracking-wider mb-1">Họ và Tên <span class="text-red-500">*</span></label>
+                    <input type="text" id="customer-name" required class="w-full border-primary bg-transparent py-2.5 px-3 font-body-md text-sm focus:ring-0 focus:border-black" placeholder="Nguyễn Văn A">
+                </div>
+                <div>
+                    <label class="block font-label-bold text-xs uppercase tracking-wider mb-1">Số Điện Thoại Di Động <span class="text-red-500">*</span></label>
+                    <input type="tel" id="customer-phone" pattern="[0-9]{10}" required class="w-full border-primary bg-transparent py-2.5 px-3 font-body-md text-sm focus:ring-0 focus:border-black" placeholder="0912345678">
+                </div>
+                <div>
+                    <label class="block font-label-bold text-xs uppercase tracking-wider mb-1">Địa Chỉ Nhà <span class="text-red-500">*</span></label>
+                    <input type="text" id="customer-address" required class="w-full border-primary bg-transparent py-2.5 px-3 font-body-md text-sm focus:ring-0 focus:border-black" placeholder="Số 123, Đường ABC, Quận X, TP.HCM">
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-white border-2 border-primary py-3.5 font-label-bold text-sm uppercase tracking-widest hover:bg-transparent hover:text-primary transition-all duration-300 mt-2">
+                    Xác Nhận Đặt Hàng
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-primary text-white border-t-2 border-primary mt-20 w-full">
+        <div class="max-w-[1440px] mx-auto py-12 px-6 md:px-12 text-center md:text-left">
+            <p class="font-label-bold text-sm opacity-60">© 2024 APEX PERFORMANCE. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Lấy chuỗi tham số trên URL (?name=...&price=...)
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const name = urlParams.get('name') || 'Sản phẩm APEX';
+            const price = urlParams.get('price') || 'Liên hệ';
+            const img = urlParams.get('img') || 'https://lh3.googleusercontent.com/aida-public/AB6AXuAuqodW-C17I2-FVT2tHfnOyiiQTJsUF6KNC9ODngQ-WhaWMXGKbV0PNHopIMYBwvqgQv1ZiizO4rQY1oqBWQgRiZ_P68PHHcWgYXOVhyCB6pa4zyempjclkSSuSbgtMTcYopcB6Zo0Y6EQZpgRPDfiMGH-3d65kaEJ_zR7onABlumthUofRFWBIqrQor3inyx4y1TCwzCNySf13Y7UaeRsN5W1SM4CopVk4KFcDP7eAbq2-_NHTC8sBdow6S3UJKlUPfi2V0YYL2I';
+            const category = urlParams.get('category') || 'Thời trang thể thao';
+
+            // Đổ dữ liệu lấy được vào các ID tương ứng trên HTML
+            document.getElementById('detail-name').innerText = decodeURIComponent(name);
+            document.getElementById('detail-price').innerText = decodeURIComponent(price);
+            document.getElementById('detail-image').src = img;
+            document.getElementById('detail-category').innerText = decodeURIComponent(category);
+            
+            // Đổi tiêu đề tab trình duyệt theo tên sản phẩm
+            document.title = decodeURIComponent(name) + " - APEX";
+        });
+
+        // Hàm hiển thị Toast thông báo thêm giỏ hàng thành công
+       // Hàm hiển thị Toast thông báo và đẩy sản phẩm thực tế vào giỏ hàng (LocalStorage)
+function showCartToast() {
+    // 1. Thu thập dữ liệu đang hiển thị trên trang chi tiết
+    const name = document.getElementById('detail-name').innerText;
+    const price = document.getElementById('detail-price').innerText;
+    const img = document.getElementById('detail-image').src;
+    const category = document.getElementById('detail-category').innerText;
+
+    // 2. Lấy giỏ hàng hiện tại trong máy người dùng ra (nếu chưa có thì tạo mảng rỗng)
+    let cart = JSON.parse(localStorage.getItem('apex_cart')) || [];
+
+    // 3. Kiểm tra xem mặt hàng này đã từng được thêm vào giỏ trước đó chưa
+    const existingItemIndex = cart.findIndex(item => item.name === name);
+
+    if (existingItemIndex > -1) {
+        // Nếu trùng mặt hàng, chỉ cần tăng số lượng lên 1
+        cart[existingItemIndex].quantity += 1;
+    } else {
+        // Nếu là hàng mới, tạo Object cấu trúc sản phẩm và đẩy vào mảng
+        cart.push({
+            name: name,
+            price: price,
+            img: img,
+            category: category,
+            quantity: 1
+        });
+    }
+
+    // 4. Lưu lại mảng mới cập nhật ngược vào LocalStorage của trình duyệt
+    localStorage.setItem('apex_cart', JSON.stringify(cart));
+
+    // 5. Hiển thị hiệu ứng Toast thông báo trượt ngang đẹp mắt như cũ
+    const toast = document.getElementById('cart-toast');
+    toast.classList.remove('translate-x-[150%]');
+    setTimeout(() => {
+        toast.classList.add('translate-x-[150%]');
+    }, 3000);
+}
+
+        // Hàm mở Popup nhập thông tin đặt hàng
+        function openCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            const modalContent = modal.querySelector('div');
+            
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+        }
+
+        // Hàm đóng Popup nhập thông tin đặt hàng
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            const modalContent = modal.querySelector('div');
+            
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.add('scale-95');
+        }
+
+        // Hàm xử lý hoàn tất form Đặt Hàng
+        function submitOrder(event) {
+            event.preventDefault(); // Ngăn chặn reload trang web
+            
+            // Lấy thông tin người dùng nhập vào ô inputs
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            const address = document.getElementById('customer-address').value;
+            
+            // Lấy tên mặt hàng hiện tại
+            const productName = document.getElementById('detail-name').innerText;
+
+            // Hiển thị thông báo xác nhận thành công
+            alert(`🎉 ĐẶT HÀNG THÀNH CÔNG!\n\n📦 Sản phẩm: ${productName}\n👤 Người nhận: ${name}\n📞 Số điện thoại di động: ${phone}\n📍 Địa chỉ nhà: ${address}\n\nCảm ơn bạn đã lựa chọn mua sắm tại APEX PERFORMANCE!`);
+            
+            // Reset dữ liệu ô trống và ẩn form đi
+            document.getElementById('checkout-form').reset();
+            closeCheckoutModal();
+        }
+    </script>
+</body>
+</html>

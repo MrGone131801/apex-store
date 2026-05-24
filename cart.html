@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Giỏ Hàng - APEX</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "primary": "#000000",
+                "secondary": "#5d5f5f",
+                "surface": "#f9f9f9",
+                "surface-container-high": "#e8e8e8",
+                "primary-fixed": "#e2e2e2"
+              },
+              "fontFamily": {
+                "headline-lg": ["Anton"],
+                "headline-md": ["Anton"],
+                "body-md": ["Archivo Narrow"],
+                "label-bold": ["Archivo Narrow"]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-primary font-body-md antialiased selection:bg-black selection:text-white">
+
+    <header class="bg-surface border-b-2 border-primary w-full sticky top-0 z-50">
+        <div class="flex justify-between items-center w-full px-6 md:px-12 h-20 max-w-[1440px] mx-auto">
+            <a class="font-headline-lg text-4xl font-black uppercase tracking-tighter" href="index.html">APEX</a>
+            <nav class="hidden md:flex gap-6 items-center">
+                <a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="index.html">Men</a>
+                <a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="index.html">Women</a>
+                <a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="index.html">Kids</a>
+                <a class="font-label-bold text-sm uppercase tracking-wider border-b-2 border-black pb-1" href="index.html">Collections</a>
+                <a class="text-secondary hover:text-black font-label-bold text-sm uppercase tracking-wider" href="faq.html">Hỏi Đáp AIEO</a>
+            </nav>
+            <div class="flex items-center">
+                <a href="cart.html" class="p-2 relative">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1440px] mx-auto px-6 md:px-12 py-12">
+        <h1 class="font-headline-lg text-4xl uppercase tracking-tight mb-8 border-b-2 border-primary pb-3">Giỏ Hàng Của Bạn</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+            <div class="lg:col-span-2 flex flex-col gap-6" id="cart-items-container">
+                <p class="text-secondary py-8 text-center" id="empty-cart-msg">Giỏ hàng của bạn đang trống.</p>
+            </div>
+
+            <div class="border-2 border-primary p-6 bg-white flex flex-col gap-4 shadow-lg" id="cart-summary-box">
+                <h3 class="font-headline-md text-xl uppercase border-b border-primary/20 pb-2">Tóm tắt đơn hàng</h3>
+                <div class="flex justify-between text-secondary">
+                    <span>Tạm tính</span>
+                    <span id="subtotal-price">0₫</span>
+                </div>
+                <div class="flex justify-between text-secondary">
+                    <span>Phí vận chuyển</span>
+                    <span class="text-green-600 font-label-bold text-xs uppercase">Miễn phí</span>
+                </div>
+                <hr class="border-primary opacity-20">
+                <div class="flex justify-between font-label-bold text-lg">
+                    <span>TỔNG TIỀN</span>
+                    <span id="total-price">0₫</span>
+                </div>
+
+                <button onclick="openCheckoutModal()" id="btn-checkout-trigger" disabled class="w-full bg-primary text-white border-2 border-primary py-4 font-label-bold text-sm uppercase tracking-widest hover:bg-transparent hover:text-primary disabled:opacity-50 disabled:pointer-events-none transition-all duration-300 mt-4">
+                    Tiến Hành Đặt Hàng
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="checkout-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-surface w-full max-w-md p-8 border-2 border-primary shadow-2xl relative transform scale-95 transition-transform duration-300">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-secondary hover:text-black">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+
+            <h2 class="font-headline-md text-2xl uppercase tracking-tight border-b-2 border-primary pb-3 mb-6">Thông Tin Giao Hàng</h2>
+            
+            <form id="checkout-form" onsubmit="submitCartOrder(event)" class="flex flex-col gap-4">
+                <div>
+                    <label class="block font-label-bold text-xs uppercase tracking-wider mb-1">Họ và Tên <span class="text-red-500">*</span></label>
+                    <input type="text" id="cust-name" required class="w-full border-primary bg-transparent py-2.5 px-3 font-body-md text-sm focus:ring-0 focus:border-black" placeholder="Nguyễn Văn A">
+                </div>
+                <div>
+                    <label class="block font-label-bold text-xs uppercase tracking-wider mb-1">Số Điện Thại Di Động <span class="text-red-500">*</span></label>
+                    <input type="tel" id="cust-phone" pattern="[0-9]{10}" required class="w-full border-primary bg-transparent py-2.5 px-3 font-body-md text-sm focus:ring-0 focus:border-black" placeholder="0912345678">
+                </div>
+                <div>
+                    <label class="block font-label-bold text-xs uppercase tracking-wider mb-1">Địa Chỉ Nhà <span class="text-red-500">*</span></label>
+                    <input type="text" id="cust-address" required class="w-full border-primary bg-transparent py-2.5 px-3 font-body-md text-sm focus:ring-0 focus:border-black" placeholder="Số 123, Đường ABC, Quận X, TP.HCM">
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-white border-2 border-primary py-3.5 font-label-bold text-sm uppercase tracking-widest hover:bg-transparent hover:text-primary transition-all duration-300 mt-2">
+                    Xác Nhận Thanh Toán Đơn Hàng
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-primary text-white border-t-2 border-primary mt-20 w-full">
+        <div class="max-w-[1440px] mx-auto py-12 px-6 md:px-12 text-center md:text-left">
+            <p class="font-label-bold text-sm opacity-60">© 2024 APEX PERFORMANCE. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderCart();
+        });
+
+        // Hàm đọc dữ liệu từ LocalStorage và dựng giao diện
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('apex_cart')) || [];
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const btnCheckout = document.getElementById('btn-checkout-trigger');
+            
+            // Cập nhật số lượng icon trên header
+            updateCartIconCount(cart);
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                container.appendChild(emptyMsg);
+                emptyMsg.classList.remove('hidden');
+                btnCheckout.disabled = true;
+                document.getElementById('subtotal-price').innerText = '0₫';
+                document.getElementById('total-price').innerText = '0₫';
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            btnCheckout.disabled = false;
+            container.innerHTML = '';
+
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                // Chuyển chuỗi định dạng "4.200.000₫" thành số nguyên để tính toán
+                const numPrice = parseInt(item.price.replace(/[^0-9]/g, ''));
+                const itemTotal = numPrice * item.quantity;
+                subtotal += itemTotal;
+
+                // Tạo template thẻ sản phẩm
+                const itemHtml = `
+                    <div class="flex items-center gap-4 md:gap-6 border-2 border-primary p-4 bg-white relative">
+                        <div class="w-20 h-20 md:w-24 md:h-24 bg-surface-container-high border border-primary/10 flex-shrink-0">
+                            <img src="${item.img}" class="w-full h-full object-cover mix-blend-multiply">
+                        </div>
+                        <div class="flex-grow flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                            <div>
+                                <h4 class="font-headline-md text-base md:text-lg uppercase tracking-tight leading-tight">${item.name}</h4>
+                                <p class="text-secondary text-xs uppercase tracking-wider mt-0.5">${item.category}</p>
+                                <p class="font-label-bold text-sm text-primary mt-1">${item.price}</p>
+                            </div>
+                            <div class="flex items-center border border-primary max-w-fit bg-surface">
+                                <button onclick="changeQty(${index}, -1)" class="px-2.5 py-1 hover:bg-black hover:text-white transition-colors text-sm font-bold">-</button>
+                                <span class="px-4 font-label-bold text-sm">${item.quantity}</span>
+                                <button onclick="changeQty(${index}, 1)" class="px-2.5 py-1 hover:bg-black hover:text-white transition-colors text-sm font-bold">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeItem(${index})" class="absolute top-4 right-4 text-secondary hover:text-red-600 transition-colors">
+                            <span class="material-symbols-outlined text-xl">delete</span>
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += itemHtml;
+            });
+
+            // Định dạng lại tiền tệ VND hiển thị lên tổng kết
+            const formattedTotal = new Intl.NumberFormat('vi-VN').format(subtotal) + '₫';
+            document.getElementById('subtotal-price').innerText = formattedTotal;
+            document.getElementById('total-price').innerText = formattedTotal;
+        }
+
+        // Thay đổi số lượng tăng / giảm
+        function changeQty(index, delta) {
+            let cart = JSON.parse(localStorage.getItem('apex_cart')) || [];
+            cart[index].quantity += delta;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1); // Số lượng về 0 thì tự xóa khỏi giỏ
+            }
+            
+            localStorage.setItem('apex_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // Xóa sản phẩm khỏi danh sách
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('apex_cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('apex_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function updateCartIconCount(cart) {
+            const badge = document.getElementById('cart-count');
+            const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+            if(totalItems > 0) {
+                badge.innerText = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Điều khiển Modal popup form
+        function openCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('checkout-modal').querySelector('div').classList.remove('scale-95');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('checkout-modal').querySelector('div').classList.add('scale-95');
+        }
+
+        // Hoàn tất đặt đơn hàng từ giỏ
+        function submitCartOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const address = document.getElementById('cust-address').value;
+            const total = document.getElementById('total-price').innerText;
+
+            alert(`🎉 ĐẶT HÀNG THÀNH CÔNG!\n\n💰 Tổng giá trị đơn hàng: ${total}\n👤 Người nhận hàng: ${name}\n📞 Số điện thoại: ${phone}\n📍 Địa chỉ nhà: ${address}\n\nĐơn hàng của bạn đã được ghi nhận trên hệ thống APEX.`);
+            
+            localStorage.removeItem('apex_cart'); // Clear sạch giỏ hàng sau khi mua thành công
+            closeCheckoutModal();
+            renderCart();
+        }
+    </script>
+</body>
+</html>
